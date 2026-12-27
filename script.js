@@ -126,9 +126,7 @@ const classSummary = (students) => {
 
   const group = groupByClass(students);
 
-  const result = {};
-
-  Object.entries(group).reduce((result, cur) => {
+  const result = Object.entries(group).reduce((acc, cur) => {
     const averageClass = addAverage(cur[1]);
 
     const classRank = {};
@@ -137,7 +135,7 @@ const classSummary = (students) => {
       classRank[student.rank] = (classRank[student.rank] ?? 0) + 1;
     });
 
-    result[cur[0]] = {
+    acc[cur[0]] = {
       numOfStudent: cur[1].length,
       classAverage: Number(
         (
@@ -149,7 +147,7 @@ const classSummary = (students) => {
       classRank,
     };
 
-    return result;
+    return acc;
   }, {});
 
   return result;
