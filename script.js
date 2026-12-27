@@ -75,23 +75,17 @@ const students = [
 
 const emptyStudents = [];
 
-const getScores = (scores) => {
-  const result = [];
-
-  for (let i in scores) {
-    result.push(scores[i]);
-  }
-
-  return result;
-};
-
 const addAverage = (students) => {
+  if (!students.length) return [];
+
   return students.map((student) => {
-    const scores = getScores(student.scores);
-    const averageScore = (
-      scores.reduce((total, score) => total + (score ? score : 0)) /
-      scores.length
-    ).toFixed(1);
+    const scores = Object.values(student.scores);
+    const averageScore = Number(
+      (
+        scores.reduce((total, score) => total + (score ? score : 0), 0) /
+        scores.length
+      ).toFixed(1),
+    );
 
     let rank;
 
@@ -107,7 +101,7 @@ const addAverage = (students) => {
 
     return {
       ...student,
-      average: Number(averageScore),
+      average: averageScore,
       rank: rank,
     };
   });
@@ -116,6 +110,8 @@ const addAverage = (students) => {
 // console.log(addAverage(students));
 
 const groupByClass = (students) => {
+  if (!students.length) return [];
+
   return students.reduce((group, student) => {
     group[student.className] = [...(group[student.className] ?? []), student];
 
@@ -126,12 +122,14 @@ const groupByClass = (students) => {
 // console.log(groupByClass(students));
 
 const classSummary = (students) => {
+  if (!students.length) return [];
+
   const group = groupByClass(students);
 
   const result = {};
 
-  for (let className in group) {
-    const averageClass = addAverage(group[className]);
+  Object.entries(group).reduce((result, cur) => {
+    const averageClass = addAverage(cur[1]);
 
     const classRank = {};
 
@@ -139,18 +137,18 @@ const classSummary = (students) => {
       classRank[student.rank] = (classRank[student.rank] ?? 0) + 1;
     });
 
-    result[className] = {
-      numOfStudent: group[className].length,
+    result[cur[0]] = {
+      numOfStudent: cur[1].length,
       classAverage: Number(
         (
           averageClass.reduce((total, student) => {
             return total + student.average;
-          }, 0) / group[className].length
+          }, 0) / cur[1].length
         ).toFixed(1),
       ),
       classRank,
     };
-  }
+  }, {});
 
   return result;
 };
@@ -158,7 +156,9 @@ const classSummary = (students) => {
 // console.log(classSummary(students));
 
 const topBySubject = (students, subject) => {
-  const studentScores = students.sort((a, b) => {
+  if (!students.length) return [];
+
+  const studentScores = [...students].sort((a, b) => {
     return b.scores[subject] - a.scores[subject];
   });
 
@@ -171,9 +171,13 @@ const topBySubject = (students, subject) => {
 
 // console.log(topBySubject(students, "js"));
 
-console.table({
-  addAverage: addAverage(students),
-  groupByClass: groupByClass(students),
-  classSummary: classSummary(students),
-  topBySubject: topBySubject(students, "html"),
-});
+// console.table({
+//   addAverage: addAverage(students),
+//   groupByClass: groupByClass(students),
+//   classSummary: classSummary(students),
+//   topBySubject: topBySubject(students, "html"),
+// });
+
+const scores = { html: 10, js: 20 };
+
+console.log(Object.entries(scores));
