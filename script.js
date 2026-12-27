@@ -110,7 +110,7 @@ const addAverage = (students) => {
 // console.log(addAverage(students));
 
 const groupByClass = (students) => {
-  if (!students.length) return [];
+  if (!students.length) return {};
 
   return students.reduce((group, student) => {
     group[student.className] = [...(group[student.className] ?? []), student];
@@ -122,7 +122,7 @@ const groupByClass = (students) => {
 // console.log(groupByClass(students));
 
 const classSummary = (students) => {
-  if (!students.length) return [];
+  if (!students.length) return {};
 
   const group = groupByClass(students);
 
