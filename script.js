@@ -148,6 +148,8 @@ const classSummary = (students) => {
       ),
       classRank,
     };
+
+    return result;
   }, {});
 
   return result;
